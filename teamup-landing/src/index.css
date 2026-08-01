@@ -1,0 +1,195 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/spline-sans-mono";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Teamup design tokens.
+  Four Nordic tones form the logo and the whole system:
+  spruce (trust, primary) · fjord (movement) · sun (energy) · clay (community)
+*/
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface-2: #f1efea;
+  --ink: #1b2422;
+  --ink-2: #46544f;
+  --muted: #5e6d67;
+  --line: rgba(27, 36, 34, 0.09);
+  --line-strong: rgba(27, 36, 34, 0.16);
+
+  --spruce: #2e6b60;
+  --spruce-deep: #23554c;
+  --spruce-soft: rgba(46, 107, 96, 0.09);
+  --fjord: #52829c;
+  --sun: #d9a05b;
+  --clay: #ce7b67;
+
+  --brand-contrast: #ffffff;
+  --glass: rgba(247, 246, 243, 0.72);
+  --shadow-soft: 0 1px 2px rgba(27, 36, 34, 0.04), 0 8px 24px rgba(27, 36, 34, 0.06);
+  --shadow-lift: 0 2px 4px rgba(27, 36, 34, 0.05), 0 18px 48px rgba(27, 36, 34, 0.12);
+  --map-bg: #e9efe9;
+  --map-water: #d6e4e7;
+  --map-park: #dde8d8;
+  --map-road: #ffffff;
+}
+
+.dark {
+  --bg: #0e1513;
+  --surface: #151f1c;
+  --surface-2: #1b2723;
+  --ink: #edf1ee;
+  --ink-2: #b7c4be;
+  --muted: #93a49d;
+  --line: rgba(237, 241, 238, 0.08);
+  --line-strong: rgba(237, 241, 238, 0.16);
+
+  --spruce: #63b3a2;
+  --spruce-deep: #7cc7b6;
+  --spruce-soft: rgba(99, 179, 162, 0.12);
+  --fjord: #7aa9c0;
+  --sun: #dcab6f;
+  --clay: #d68f7d;
+
+  --brand-contrast: #0c1512;
+  --glass: rgba(14, 21, 19, 0.66);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.45);
+  --map-bg: #17211e;
+  --map-water: #17262c;
+  --map-park: #1c2d24;
+  --map-road: #2c3a35;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-spruce: var(--spruce);
+  --color-spruce-deep: var(--spruce-deep);
+  --color-spruce-soft: var(--spruce-soft);
+  --color-fjord: var(--fjord);
+  --color-sun: var(--sun);
+  --color-clay: var(--clay);
+  --color-brand-contrast: var(--brand-contrast);
+
+  --font-display: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: var(--spruce);
+  color: var(--brand-contrast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--spruce);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Utility: glass surface used sparingly (nav, floating chips) */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* Marquee for the sports strip */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Gentle idle float for hero cards */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+.float-slower {
+  animation: float-y 9s ease-in-out 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .float-slower {
+    animation: none;
+  }
+}
+
+/* Map pin pulse */
+@keyframes pin-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pin-pulse {
+  animation: pin-pulse 2.6s ease-out infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teamup — Find Your Next Adventure</title>
+    <meta
+      name="description"
+      content="Join climbing sessions, football games, hikes, padel matches and hundreds of local activities near you. Teamup helps you discover sports and outdoor activities and meet people in real life."
+    />
+    <meta property="og:title" content="Teamup — Find Your Next Adventure" />
+    <meta
+      property="og:description"
+      content="Discover and join sports and outdoor activities near you. Climbing, football, hikes, padel and hundreds more — free to use."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Teamup" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Set theme before first paint to avoid a flash of the wrong mode.
+      (function () {
+        try {
+          var stored = localStorage.getItem("teamup-theme");
+          var dark =
+            stored === "dark" ||
+            (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
